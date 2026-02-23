@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Design Tool - நண்பா எடிட்டர்</title>
+    <script src="https://unpkg.com/fabric@5.3.0/dist/fabric.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; }
+        canvas { border: 2px solid #333; margin-top: 20px; background: white; }
+        .controls { margin: 20px; padding: 10px; background: #fff; display: inline-block; border-radius: 8px; }
+        button { padding: 10px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; margin: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>🎨 நண்பா டிசைன் டூல் (Mini Canva)</h2>
+    
+    <div class="controls">
+        <input type="file" id="upload" accept="image/*">
+        <button onclick="addText()">Add Text (தமிழ்/English)</button>
+        <button onclick="downloadImage()">Download</button>
+    </div>
+
+    <br>
+    <canvas id="canvas" width="600" height="400"></canvas>
+
+    <script>
+        const canvas = new fabric.Canvas('canvas');
+
+        // படம் அப்லோட் செய்ய
+        document.getElementById('upload').onchange = function(e) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                fabric.Image.fromURL(event.target.result, function(img) {
+                    img.scaleToWidth(600);
+                    canvas.add(img);
+                });
+            }
+            reader.readAsDataURL(e.target.files[0]);
+        }
+
+        // டெக்ஸ்ட் சேர்க்க
+        function addText() {
+            const text = new fabric.IText('இங்கே எழுதவும்', {
+                left: 100, top: 100, fontFamily: 'Arial', fill: '#000'
+            });
+            canvas.add(text);
+        }
+
+        // டவுன்லோட் செய்ய
+        function downloadImage() {
+            const dataURL = canvas.toDataURL({ format: 'png' });
+            const link = document.createElement('a');
+            link.href = dataURL;
+            link.download = 'my-design.png';
+            link.click();
+        }
+    </script>
+</body>
+</html>
